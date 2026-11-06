@@ -12,8 +12,24 @@ describe('AuthLayout', () => {
 
   it('contient la marque en en-tête et le panneau avec le slogan exact', () => {
     const wrapper = mountLayout()
-    expect(wrapper.get('header.auth-brand').text()).toContain('Watch Restoration Tracker')
+    expect(wrapper.get('header.auth-brand').text()).toContain('ReWind')
     expect(wrapper.get('[data-test="auth-panel"]').text()).toContain('Le journal de vos restaurations horlogères.')
+  })
+
+  it('affiche le logo de l’application dans le panneau (desktop) et dans l’en-tête (mobile), décoratif', () => {
+    const wrapper = mountLayout()
+    for (const selector of ['[data-test="auth-panel"] img.auth-logo-img', 'header.auth-brand img.auth-logo-img']) {
+      const img = wrapper.get(selector)
+      expect(img.attributes('src')).toBe('/logo_app.webp')
+      expect(img.attributes('alt')).toBe('')
+    }
+  })
+
+  it('le nom ReWind est écrit sous le logo, sans cadran dessiné dans le panneau', () => {
+    const wrapper = mountLayout()
+    expect(wrapper.get('[data-test="auth-panel"] .auth-logo').text()).toBe('ReWind')
+    expect(wrapper.find('[data-test="auth-panel"] svg').exists()).toBe(false)
+    expect(wrapper.text()).not.toContain('Watch Restoration Tracker')
   })
 
   it("n'introduit aucun titre (h1 à h6)", () => {
