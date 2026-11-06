@@ -24,6 +24,14 @@ async function mountNav(path: string, email: string | null = 'amateur@example.co
 const link = (wrapper: Awaited<ReturnType<typeof mountNav>>, label: string) => wrapper.findAll('a').find((a) => a.text() === label)!
 
 describe('SideNav', () => {
+  it('la marque est le logo de l’application avec le nom ReWind', async () => {
+    const wrapper = await mountNav('/')
+    const img = wrapper.get('.brand-row img.brand-logo')
+    expect(img.attributes('src')).toBe('/logo_app.webp')
+    expect(img.attributes('alt')).toBe('')
+    expect(wrapper.get('.brand-row').text()).toBe('ReWind')
+  })
+
   it('trois entrées, dans l’ordre, avec leur lien', async () => {
     const wrapper = await mountNav('/')
 

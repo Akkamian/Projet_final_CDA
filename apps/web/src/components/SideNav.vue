@@ -6,6 +6,9 @@ import { useAccountStore } from '../stores/account'
 import Avatar from './Avatar.vue'
 import NavIcon from './NavIcon.vue'
 
+// Logo décoratif : le nom de l'application est écrit à côté.
+const LOGO = '/logo_app.webp'
+
 const route = useRoute()
 const account = useAccountStore()
 
@@ -20,8 +23,8 @@ const entries = computed(() => [
 <template>
   <nav class="sidenav" aria-label="Navigation principale">
     <div class="brand-row">
-      <span class="mark"><NavIcon name="dial" /></span>
-      <span class="brand-name">Watch Restoration<br />Tracker</span>
+      <img class="brand-logo" :src="LOGO" alt="" width="34" height="34" />
+      <span class="brand-name">ReWind</span>
     </div>
     <ul class="entries">
       <li v-for="entry in entries" :key="entry.label">
@@ -63,17 +66,11 @@ const entries = computed(() => [
   line-height: 1.25;
 }
 
-.mark {
-  display: inline-flex;
+.brand-logo {
   flex: none;
-  align-items: center;
-  justify-content: center;
   width: 34px;
   height: 34px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  color: var(--accent-text);
+  object-fit: contain;
 }
 
 .entries {

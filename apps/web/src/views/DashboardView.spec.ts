@@ -110,10 +110,13 @@ describe('DashboardView, mobile', () => {
     expect(cards(wrapper)[0]!.text()).not.toContain('Marge')
   })
 
-  it('S25 le titre est « Tableau de bord » et le sous-titre donne le nombre de montres', async () => {
+  it('S25 le titre est « Mes montres », précédé du logo, et le sous-titre donne le nombre de montres', async () => {
     api()
     const wrapper = await mountView()
-    expect(wrapper.find('h1').text()).toBe('Tableau de bord')
+    expect(wrapper.find('h1').text()).toBe('Mes montres')
+    const logo = wrapper.get('header img.header-logo')
+    expect(logo.attributes('src')).toBe('/logo_app.webp')
+    expect(logo.attributes('alt')).toBe('')
     expect(subtitle(wrapper).text()).toBe('3 montres')
   })
 
@@ -374,6 +377,8 @@ describe('DashboardView, desktop', () => {
     expect(wrapper.find('[data-test="load-more"]').exists()).toBe(false)
     expect(wrapper.find('[data-test="watch-card"]').exists()).toBe(false)
     expect(wrapper.find('a[aria-label^="Mon compte"]').exists()).toBe(false)
+    expect(wrapper.get('h1').text()).toBe('Mes montres')
+    expect(wrapper.find('header img.header-logo').exists()).toBe(false)
     expect(wrapper.find('header a[href="/watches/new"]').text()).toContain('Nouvelle montre')
     expect(wrapper.get('[data-test="range"]').text()).toBe('1–8 sur 12')
   })

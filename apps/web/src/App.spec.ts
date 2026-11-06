@@ -23,7 +23,7 @@ describe('App', () => {
     await flushPromises()
 
     expect(wrapper.find('.shell').exists()).toBe(true)
-    expect(wrapper.find('h1').text()).toBe('Tableau de bord')
+    expect(wrapper.find('h1').text()).toBe('Mes montres')
   })
 })
 

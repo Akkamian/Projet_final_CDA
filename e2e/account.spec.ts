@@ -27,7 +27,7 @@ test('changer son mot de passe depuis la feuille, puis se reconnecter avec le no
   await page.getByLabel('Email').fill(email)
   await page.getByLabel('Mot de passe', { exact: true }).fill(NEW_PASSWORD)
   await page.getByRole('button', { name: 'Connexion' }).click()
-  await expect(page.getByRole('heading', { name: 'Tableau de bord' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Mes montres' })).toBeVisible()
 })
 
 test('desktop : les cartes du compte tiennent dans une colonne de 720 px', async ({ page, request }) => {

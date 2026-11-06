@@ -36,7 +36,7 @@ export async function login(page: Page, email: string): Promise<void> {
   await page.getByLabel('Email').fill(email)
   await page.getByLabel('Mot de passe', { exact: true }).fill(PASSWORD)
   await page.getByRole('button', { name: 'Connexion' }).click()
-  await expect(page.getByRole('heading', { name: 'Tableau de bord' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Mes montres' })).toBeVisible()
 }
 
 /** Jour local AAAA-MM-JJ : les formulaires de coût et de revente n'ont pas de date par défaut. */

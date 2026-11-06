@@ -15,6 +15,8 @@ import { useAccountStore } from '../stores/account'
 import { useWatchesStore, type DashboardStatus } from '../stores/watches'
 
 const SEARCH_DELAY_MS = 300
+// Logo décoratif : le titre « Mes montres » est écrit à côté.
+const LOGO = '/logo_app.webp'
 
 const route = useRoute()
 const watches = useWatchesStore()
@@ -72,7 +74,10 @@ const subtitle = computed(() =>
 
 <template>
   <section class="dashboard">
-    <PageHeader title="Tableau de bord" :subtitle="subtitle">
+    <PageHeader title="Mes montres" :subtitle="subtitle">
+      <template #logo>
+        <img v-if="!isDesktop" class="header-logo" :src="LOGO" alt="" width="29" height="32" />
+      </template>
       <template #actions>
         <DashboardToolbar v-if="isDesktop" :query="search" :status="selected" @update:query="search = $event" @update:status="select" />
         <!-- Seul accès au compte en mobile (la barre du bas n'en porte pas) ; la barre latérale le porte dès 640 px. -->
@@ -135,6 +140,13 @@ const subtitle = computed(() =>
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
+}
+
+.header-logo {
+  flex: none;
+  width: 29px;
+  height: 32px;
+  object-fit: contain;
 }
 
 .account-btn {

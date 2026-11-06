@@ -31,7 +31,7 @@ test('S1 + S2 + connexion : inscription, connexion refusée tant que l’adresse
   await page.getByLabel('Email').fill(email)
   await page.getByLabel('Mot de passe', { exact: true }).fill(PASSWORD)
   await page.getByRole('button', { name: 'Connexion' }).click()
-  await expect(page.getByRole('heading', { name: 'Tableau de bord' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Mes montres' })).toBeVisible()
 })
 
 test('S3 : mot de passe oublié, lien reçu dans MailDev, nouveau mot de passe, connexion', async ({ page, request }) => {
@@ -54,5 +54,5 @@ test('S3 : mot de passe oublié, lien reçu dans MailDev, nouveau mot de passe, 
   await page.getByLabel('Email').fill(email)
   await page.getByLabel('Mot de passe', { exact: true }).fill('nouveau-mdp-e2e-1')
   await page.getByRole('button', { name: 'Connexion' }).click()
-  await expect(page.getByRole('heading', { name: 'Tableau de bord' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Mes montres' })).toBeVisible()
 })

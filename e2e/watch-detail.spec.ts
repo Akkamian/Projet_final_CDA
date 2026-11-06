@@ -133,6 +133,6 @@ test.describe('fiche montre mobile', () => {
     await page.getByRole('menuitem', { name: 'Supprimer la montre' }).click()
     await page.locator('[data-test="confirm-ok"]').click()
 
-    await expect(page.getByRole('heading', { name: 'Tableau de bord' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Mes montres' })).toBeVisible()
   })
 })

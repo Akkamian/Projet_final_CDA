@@ -17,6 +17,7 @@ defineProps<{ title: string; subtitle?: string; back?: RouteLocationRaw; parent?
       <RouterLink :to="parent.to">{{ parent.label }}</RouterLink>
       <span aria-hidden="true">/</span>
     </nav>
+    <slot name="logo" />
     <div class="titles">
       <h1>{{ title }}</h1>
       <p v-if="subtitle" class="subtitle tabular" data-test="subtitle" aria-live="polite">{{ subtitle }}</p>

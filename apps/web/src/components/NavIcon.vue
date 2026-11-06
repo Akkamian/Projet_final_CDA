@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Tracés repris des maquettes (design/2026-09-23-screen-dashboard-*).
-defineProps<{ name: 'home' | 'search' | 'account' | 'plus' | 'dial' | 'person' }>()
+defineProps<{ name: 'home' | 'search' | 'account' | 'plus' | 'person' }>()
 </script>
 
 <template>
@@ -20,11 +20,6 @@ defineProps<{ name: 'home' | 'search' | 'account' | 'plus' | 'dial' | 'person' }
     <template v-else-if="name === 'plus'">
       <line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
       <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-    </template>
-    <template v-else-if="name === 'dial'">
-      <circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.5" />
-      <path d="M12 9v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-      <path d="M9 3h6M9 21h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
     </template>
     <template v-else>
       <circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.5" />

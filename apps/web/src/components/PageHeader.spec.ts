@@ -9,6 +9,13 @@ async function mountHeader(props: Record<string, unknown>, slots: Record<string,
 }
 
 describe('PageHeader', () => {
+  it('le slot logo se place avant le titre', async () => {
+    const wrapper = await mountHeader({ title: 'Mes montres' }, { logo: '<img data-test="logo" alt="" />' })
+    const html = wrapper.html()
+    expect(html.indexOf('data-test="logo"')).toBeGreaterThan(-1)
+    expect(html.indexOf('data-test="logo"')).toBeLessThan(html.indexOf('<h1'))
+  })
+
   it('affiche le titre dans un h1', async () => {
     const wrapper = await mountHeader({ title: 'Tableau de bord' })
 
