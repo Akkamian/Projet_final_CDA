@@ -13,7 +13,7 @@ const measure = (id: number, measuredAt: string, rate: string, beat: string, amp
 })
 
 const first = measure(1, '2026-08-11T00:00:00.000Z', '48.00', '2.30', '186.00')
-const last = measure(2, '2026-09-06T00:00:00.000Z', '14.00', '0.40', '268.00')
+const last = measure(2, '2026-09-06T00:00:00.000Z', '25.00', '0.40', '268.00')
 
 describe('PerformanceScales', () => {
   it('S20 trois pistes décrivent la première et la dernière mesure, zone cible comprise', () => {
@@ -21,9 +21,9 @@ describe('PerformanceScales', () => {
 
     const labels = wrapper.findAll('[role="img"]').map((track) => track.attributes('aria-label'))
     expect(labels).toEqual([
-      'Marche : +48 puis +14 s/j, zone cible ±10 s/j',
-      'Beat error : 2.3 puis 0.4 ms, zone cible ≤ 0.5 ms',
-      'Amplitude : 186 puis 268 °, zone cible 250–310°',
+      'Marche : +48 puis +25 s/j, zone cible −10 à +20 s/j',
+      'Beat error : 2.3 puis 0.4 ms, zone cible ≤ 1.5 ms',
+      'Amplitude : 186 puis 268 °, zone cible 220–310°',
     ])
   })
 
@@ -31,9 +31,9 @@ describe('PerformanceScales', () => {
     const wrapper = mount(PerformanceScales, { props: { measurements: [first, last] } })
 
     expect(wrapper.findAll('[data-test="scale-verdict"]').map((v) => v.text())).toEqual([
-      'Avance de 14 s/j · hors zone (±10 s/j)',
-      'Dans la zone (≤ 0.5 ms)',
-      'Dans la zone (250–310°)',
+      'Avance de 25 s/j · hors zone (−10 à +20 s/j)',
+      'Dans la zone (≤ 1.5 ms)',
+      'Dans la zone (220–310°)',
     ])
   })
 
@@ -49,7 +49,7 @@ describe('PerformanceScales', () => {
   it('l’ordre des mesures reçues importe peu : la première et la dernière sont chronologiques', () => {
     const wrapper = mount(PerformanceScales, { props: { measurements: [last, first] } })
 
-    expect(wrapper.find('[role="img"]').attributes('aria-label')).toBe('Marche : +48 puis +14 s/j, zone cible ±10 s/j')
+    expect(wrapper.find('[role="img"]').attributes('aria-label')).toBe('Marche : +48 puis +25 s/j, zone cible −10 à +20 s/j')
   })
 
   it('une seule mesure : un seul marqueur, aucun lien, aucun NaN', () => {
@@ -59,7 +59,7 @@ describe('PerformanceScales', () => {
     expect(wrapper.findAll('[data-test="scale-link"]')).toHaveLength(0)
     expect(wrapper.findAll('[data-test="marker-last"]')).toHaveLength(3)
     expect(wrapper.html()).not.toContain('NaN')
-    expect(wrapper.find('[role="img"]').attributes('aria-label')).toBe('Marche : +14 s/j, zone cible ±10 s/j')
+    expect(wrapper.find('[role="img"]').attributes('aria-label')).toBe('Marche : +25 s/j, zone cible −10 à +20 s/j')
   })
 
   it('deux mesures identiques : pas de lien ni de division par zéro', () => {
@@ -77,9 +77,9 @@ describe('PerformanceScales', () => {
     })
 
     expect(wrapper.findAll('[data-test="scale-verdict"]').map((v) => v.text())).toEqual([
-      'Retard de 10 s/j · dans la zone (±10 s/j)',
-      'Dans la zone (≤ 0.5 ms)',
-      'Dans la zone (250–310°)',
+      'Retard de 10 s/j · dans la zone (−10 à +20 s/j)',
+      'Dans la zone (≤ 1.5 ms)',
+      'Dans la zone (220–310°)',
     ])
   })
 

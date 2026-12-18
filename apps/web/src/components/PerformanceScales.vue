@@ -1,7 +1,16 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { formatMeasure, formatRate } from '../format'
-import { amplitudeVerdict, beatErrorVerdict, rateVerdict, scaleDomain, scalePosition, ZONES, type Verdict } from '../performance-zones'
+import {
+  amplitudeVerdict,
+  beatErrorVerdict,
+  rateVerdict,
+  rateZoneLabel,
+  scaleDomain,
+  scalePosition,
+  ZONES,
+  type Verdict,
+} from '../performance-zones'
 import type { MeasurementDetail } from '../stores/watches'
 
 const props = defineProps<{ measurements: MeasurementDetail[] }>()
@@ -47,7 +56,7 @@ const scales = computed<Scale[]>(() => {
       pick: (m) => m.rateSecondsPerDay,
       show: formatRate,
       unit: 's/j',
-      zoneText: `±${ZONES.rate.max} s/j`,
+      zoneText: rateZoneLabel,
       verdict: rateVerdict,
     },
     {

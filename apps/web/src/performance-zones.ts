@@ -1,8 +1,8 @@
 /** Repères indicatifs de la maquette (RG-PER-06) : bornes incluses, aucune valeur horlogère officielle. */
 export const ZONES = {
-  rate: { min: -10, max: 10 },
-  beatError: { min: 0, max: 0.5 },
-  amplitude: { min: 250, max: 310 },
+  rate: { min: -10, max: 20 },
+  beatError: { min: 0, max: 1.5 },
+  amplitude: { min: 220, max: 310 },
 } as const
 
 export interface Verdict {
@@ -15,7 +15,8 @@ export interface Domain {
   max: number
 }
 
-const rateZoneLabel = `±${ZONES.rate.max} s/j`
+/** La zone de marche est asymétrique : « ± » ne la décrit plus. */
+export const rateZoneLabel = `−${Math.abs(ZONES.rate.min)} à +${ZONES.rate.max} s/j`
 const beatErrorZoneLabel = `≤ ${ZONES.beatError.max} ms`
 const amplitudeZoneLabel = `${ZONES.amplitude.min}–${ZONES.amplitude.max}°`
 

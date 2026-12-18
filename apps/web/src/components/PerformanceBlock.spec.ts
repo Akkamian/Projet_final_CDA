@@ -105,7 +105,7 @@ describe('PerformanceBlock', () => {
     ])
 
     const verdict = wrapper.findAll('[data-test="scale-verdict"]')[0]!.text()
-    expect(verdict).toBe('Avance de 40 s/j · hors zone (±10 s/j)')
+    expect(verdict).toBe('Avance de 40 s/j · hors zone (−10 à +20 s/j)')
   })
 
   it('choisir une position restreint les échelles, le tableau garde toutes les mesures', async () => {

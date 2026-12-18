@@ -123,7 +123,7 @@ Il sert à vérifier que les besoins formulés dans les spécifications ont bien
 | RG-PER-03 | Un beat error ou une amplitude négatifs sont refusés. | S19 ; arbitrage A2 | BDD : `chk_performance_measurements_beat_error`, `chk_performance_measurements_amplitude` ; DTO | à écrire |
 | RG-PER-04 | Les mesures d'un projet sont présentées dans l'ordre chronologique. | S20 | Service (tri sur `measured_at`) ; Interface | à écrire |
 | RG-PER-05 | Une mesure peut être modifiée ou supprimée ; les mêmes contrôles qu'à la saisie s'appliquent. | S33 ; arbitrage A6 | Service ; DTO ; BDD | à écrire |
-| RG-PER-06 | Le verdict d'une mesure se lit par rapport à des zones cibles indicatives : marche entre −10 et +10 s/j, beat error de 0,5 ms au plus, amplitude de 250° à 310°, bornes incluses. Ces repères ne sont pas des normes horlogères : l'écran les présente comme « repères indicatifs ». | S20 ; maquette du 2026-10-07 ; décision du 2026-11-06 | Interface (`performance-zones.ts`) | Unitaire (`performance-zones.spec`), e2e (`watch-detail`) |
+| RG-PER-06 | Le verdict d'une mesure se lit par rapport à des zones cibles indicatives : marche entre −10 et +20 s/j, beat error de 1,5 ms au plus, amplitude de 220° à 310°, bornes incluses. Ces repères ne sont pas des normes horlogères : l'écran les présente comme « repères indicatifs ». | S20 ; maquette du 2026-10-07 ; décision du 2026-11-06, zones élargies le 2026-12-18 (elles étaient de ±10 s/j, 0,5 ms et 250° à 310°) | Interface (`performance-zones.ts`) | Unitaire (`performance-zones.spec`), e2e (`watch-detail`) |
 
 ## 8. Finances (`RG-FIN`)
 

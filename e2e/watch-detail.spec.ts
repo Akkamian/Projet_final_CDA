@@ -50,16 +50,16 @@ test('fiche montre desktop : bandeau, coût de revient, mesure et verdict, modif
   // Une mesure hors zone en marche, dans la zone ailleurs : les verdicts de la maquette.
   await page.locator('[data-test="measurement-add"]').click()
   await page.locator('[data-test="m-date"]').fill(today())
-  await page.locator('[data-test="m-rate"]').fill('14')
+  await page.locator('[data-test="m-rate"]').fill('25')
   await page.locator('[data-test="m-beat"]').fill('0.4')
   await page.locator('[data-test="m-amp"]').fill('268')
   await page.getByRole('button', { name: 'Enregistrer la mesure' }).click()
   await expect(page.locator('[data-test="scale-verdict"]')).toHaveText([
-    'Avance de 14 s/j · hors zone (±10 s/j)',
-    'Dans la zone (≤ 0.5 ms)',
-    'Dans la zone (250–310°)',
+    'Avance de 25 s/j · hors zone (−10 à +20 s/j)',
+    'Dans la zone (≤ 1.5 ms)',
+    'Dans la zone (220–310°)',
   ])
-  await expect(fact(page, 'Dernière mesure')).toHaveText('+14 s/j')
+  await expect(fact(page, 'Dernière mesure')).toHaveText('+25 s/j')
   await expect(page.locator('dialog')).toHaveCount(0)
 
   // Corriger la mesure par le crayon de sa ligne (feuille d'édition), puis la supprimer depuis cette feuille.
